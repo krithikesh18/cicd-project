@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds')
         IMAGE_NAME = 'krithik1805/ecommerce'
     }
 
@@ -17,14 +16,21 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t $IMAGE_NAME .'
+                sh 'docker build -t krithik1805/ecommerce .'
             }
         }
 
         stage('Push to DockerHub') {
             steps {
-                sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
-                sh 'docker push $IMAGE_NAME'
+                withCredentials([string(
+                    credentialsId: 'dockerhub-token',
+                    variable: 'DOCKER_TOKEN'
+                )]) {
+                    sh '''
+                        docker login -u krithik1805 -p $DOCKER_TOKEN
+                        docker push krithik1805/ecommerce
+                    '''
+                }
             }
         }
 
@@ -33,4 +39,14 @@ pipeline {
                 sh 'kubectl apply -f deployment.yaml'
             }
         }
+    }
+
+    post {
+        success {
+            echo 'Pipeline Success! Site is Live!'
+        }
+        failure {
+            echo 'Pipeline Failed! Check logs!'
+        }
+    }
 }
