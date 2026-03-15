@@ -33,14 +33,4 @@ pipeline {
                 sh 'kubectl apply -f deployment.yaml'
             }
         }
-    }
-
-    post {
-        success {
-            echo 'Pipeline Success! Site is Live!'
-        }
-        failure {
-            echo 'Pipeline Failed! Check logs!'
-        }
-    }
 }
