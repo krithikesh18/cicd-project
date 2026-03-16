@@ -2,35 +2,258 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>MyShop - Flash Sale</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookMyShow - Ticket Booking</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- Header -->
   <header>
-    <h1>🛒 MyShop</h1>
-    <nav>Home | Products | Offers | Contact</nav>
+    <div class="logo">🎬 BookMyShow</div>
+    <nav>
+      <a href="#">Movies</a>
+      <a href="#">Events</a>
+      <a href="#">Sports</a>
+      <a href="#">Offers</a>
+    </nav>
+    <div class="location">📍 Chennai</div>
   </header>
-  <div class="banner">
-    <h2>⚡ Flash Sale Live Now!</h2>
-    <p>Upto 70% OFF - Today Only!</p>
-    <button>Shop Now</button>
+
+  <!-- Step Indicator -->
+  <div class="steps">
+    <div class="step active" id="step1-ind">1. Select Movie</div>
+    <div class="step" id="step2-ind">2. Select Seats</div>
+    <div class="step" id="step3-ind">3. Confirm</div>
   </div>
-  <div class="products">
-    <div class="card">
-      <h3>👟 Nike Shoes</h3>
-      <p><strike>₹4000</strike> ₹1200</p>
-      <button>Add to Cart</button>
+
+  <!-- STEP 1: Movie Selection -->
+  <div class="container" id="step1">
+    <h2>🎬 Now Showing</h2>
+    <div class="movies">
+
+      <div class="movie-card" onclick="selectMovie('Leo', 'Tamil', '⭐ 8.5', '₹180')">
+        <div class="movie-poster">🦁</div>
+        <h3>Leo</h3>
+        <p class="lang">Tamil | Action</p>
+        <p class="movie-rating">⭐ 8.5/10</p>
+        <p class="movie-price">From ₹180</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+
+      <div class="movie-card" onclick="selectMovie('Jawan', 'Hindi', '⭐ 8.2', '₹200')">
+        <div class="movie-poster">🔫</div>
+        <h3>Jawan</h3>
+        <p class="lang">Hindi | Thriller</p>
+        <p class="movie-rating">⭐ 8.2/10</p>
+        <p class="movie-price">From ₹200</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+
+      <div class="movie-card" onclick="selectMovie('Oppenheimer', 'English', '⭐ 9.0', '₹250')">
+        <div class="movie-poster">💣</div>
+        <h3>Oppenheimer</h3>
+        <p class="lang">English | Drama</p>
+        <p class="movie-rating">⭐ 9.0/10</p>
+        <p class="movie-price">From ₹250</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+
+      <div class="movie-card" onclick="selectMovie('Jailer', 'Tamil', '⭐ 8.0', '₹160')">
+        <div class="movie-poster">👮</div>
+        <h3>Jailer</h3>
+        <p class="lang">Tamil | Action</p>
+        <p class="movie-rating">⭐ 8.0/10</p>
+        <p class="movie-price">From ₹160</p>
+        <button class="book-btn">Book Now</button>
+      </div>
+
     </div>
-    <div class="card">
-      <h3>📱 Smartphone</h3>
-      <p><strike>₹15000</strike> ₹9999</p>
-      <button>Add to Cart</button>
-    </div>
-    <div class="card">
-      <h3>👕 T-Shirt</h3>
-      <p><strike>₹800</strike> ₹299</p>
-      <button>Add to Cart</button>
+
+    <!-- Time Selection -->
+    <div class="time-section" id="time-section" style="display:none">
+      <h3>🕐 Select Show Time</h3>
+      <div class="times">
+        <button class="time-btn" onclick="selectTime('10:00 AM')">10:00 AM</button>
+        <button class="time-btn" onclick="selectTime('1:30 PM')">1:30 PM</button>
+        <button class="time-btn" onclick="selectTime('4:00 PM')">4:00 PM</button>
+        <button class="time-btn" onclick="selectTime('7:30 PM')">7:30 PM</button>
+        <button class="time-btn" onclick="selectTime('10:00 PM')">10:00 PM</button>
+      </div>
     </div>
   </div>
+
+  <!-- STEP 2: Seat Selection -->
+  <div class="container" id="step2" style="display:none">
+    <h2>💺 Select Your Seats</h2>
+
+    <div class="screen">🎬 SCREEN THIS SIDE</div>
+
+    <div class="seat-legend">
+      <span><span class="legend available"></span> Available</span>
+      <span><span class="legend booked"></span> Booked</span>
+      <span><span class="legend selected"></span> Selected</span>
+    </div>
+
+    <!-- Premium Seats -->
+    <div class="seat-section">
+      <p class="seat-type">PREMIUM - ₹250</p>
+      <div class="seat-row" id="premium-row"></div>
+    </div>
+
+    <!-- Executive Seats -->
+    <div class="seat-section">
+      <p class="seat-type">EXECUTIVE - ₹180</p>
+      <div class="seat-row" id="executive-row"></div>
+    </div>
+
+    <!-- Normal Seats -->
+    <div class="seat-section">
+      <p class="seat-type">NORMAL - ₹120</p>
+      <div class="seat-row" id="normal-row"></div>
+    </div>
+
+    <!-- Booking Summary -->
+    <div class="summary">
+      <p>🎬 Movie: <span id="sum-movie">-</span></p>
+      <p>🕐 Time: <span id="sum-time">-</span></p>
+      <p>💺 Seats: <span id="sum-seats">None</span></p>
+      <p>💰 Total: <span id="sum-total">₹0</span></p>
+      <button class="confirm-btn" onclick="goToConfirm()">Proceed to Pay</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Confirmation -->
+  <div class="container" id="step3" style="display:none">
+    <div class="confirm-box">
+      <div class="tick">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <div class="ticket">
+        <h3>🎟️ YOUR TICKET</h3>
+        <div class="ticket-details">
+          <p>🎬 Movie: <strong id="conf-movie">-</strong></p>
+          <p>🕐 Time: <strong id="conf-time">-</strong></p>
+          <p>💺 Seats: <strong id="conf-seats">-</strong></p>
+          <p>💰 Amount Paid: <strong id="conf-total">-</strong></p>
+          <p>🎫 Booking ID: <strong id="conf-id">-</strong></p>
+        </div>
+      </div>
+      <button class="new-btn" onclick="resetBooking()">Book Another Ticket</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedMovie = '';
+    let selectedTime = '';
+    let selectedSeats = [];
+    let totalPrice = 0;
+
+    const bookedSeats = [2, 5, 9, 14, 20, 25, 30];
+
+    const seatPrices = {
+      premium: 250,
+      executive: 180,
+      normal: 120
+    };
+
+    function selectMovie(name, lang, rating, price) {
+      selectedMovie = name;
+      document.getElementById('time-section').style.display = 'block';
+      document.querySelectorAll('.movie-card').forEach(c => c.classList.remove('selected-movie'));
+      event.currentTarget.classList.add('selected-movie');
+    }
+
+    function selectTime(time) {
+      if (!selectedMovie) {
+        alert('Please select a movie first!');
+        return;
+      }
+      selectedTime = time;
+      document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active-time'));
+      event.target.classList.add('active-time');
+
+      setTimeout(() => {
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+        document.getElementById('step1-ind').classList.remove('active');
+        document.getElementById('step2-ind').classList.add('active');
+        document.getElementById('sum-movie').innerText = selectedMovie;
+        document.getElementById('sum-time').innerText = selectedTime;
+        generateSeats();
+      }, 500);
+    }
+
+    function generateSeats() {
+      generateRow('premium-row', 1, 10, 'premium');
+      generateRow('executive-row', 11, 25, 'executive');
+      generateRow('normal-row', 26, 40, 'normal');
+    }
+
+    function generateRow(rowId, start, end, type) {
+      const row = document.getElementById(rowId);
+      row.innerHTML = '';
+      for (let i = start; i <= end; i++) {
+        const seat = document.createElement('div');
+        seat.className = 'seat';
+        seat.innerText = i;
+        if (bookedSeats.includes(i)) {
+          seat.classList.add('booked');
+        } else {
+          seat.onclick = () => toggleSeat(seat, i, type);
+        }
+        row.appendChild(seat);
+      }
+    }
+
+    function toggleSeat(seat, num, type) {
+      if (seat.classList.contains('selected')) {
+        seat.classList.remove('selected');
+        selectedSeats = selectedSeats.filter(s => s.num !== num);
+        totalPrice -= seatPrices[type];
+      } else {
+        seat.classList.add('selected');
+        selectedSeats.push({ num, type });
+        totalPrice += seatPrices[type];
+      }
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const seatNums = selectedSeats.map(s => s.num).join(', ');
+      document.getElementById('sum-seats').innerText = seatNums || 'None';
+      document.getElementById('sum-total').innerText = '₹' + totalPrice;
+    }
+
+    function goToConfirm() {
+      if (selectedSeats.length === 0) {
+        alert('Please select at least one seat!');
+        return;
+      }
+      document.getElementById('step2').style.display = 'none';
+      document.getElementById('step3').style.display = 'block';
+      document.getElementById('step2-ind').classList.remove('active');
+      document.getElementById('step3-ind').classList.add('active');
+
+      const bookingId = 'BMS' + Math.floor(Math.random() * 900000 + 100000);
+      document.getElementById('conf-movie').innerText = selectedMovie;
+      document.getElementById('conf-time').innerText = selectedTime;
+      document.getElementById('conf-seats').innerText = selectedSeats.map(s => s.num).join(', ');
+      document.getElementById('conf-total').innerText = '₹' + totalPrice;
+      document.getElementById('conf-id').innerText = bookingId;
+    }
+
+    function resetBooking() {
+      selectedMovie = '';
+      selectedTime = '';
+      selectedSeats = [];
+      totalPrice = 0;
+      document.getElementById('step3').style.display = 'none';
+      document.getElementById('step1').style.display = 'block';
+      document.getElementById('step3-ind').classList.remove('active');
+      document.getElementById('step1-ind').classList.add('active');
+      document.getElementById('time-section').style.display = 'none';
+    }
+  </script>
+
 </body>
 </html>
